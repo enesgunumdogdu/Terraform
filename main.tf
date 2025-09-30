@@ -8,15 +8,12 @@ terraform {
 }
 
 provider "docker" {
-  host = "unix:///var/run/docker.sock" # Linux ve Mac için
-  # host = "npipe:////./pipe/docker_engine" # Windows için
+  host = "npipe:////./pipe/docker_engine" # Windows için
 }
-
 
 resource "docker_network" "custom_network" {
   name = "my_custom_network"
 }
-
 
 resource "docker_volume" "nginx_volume" {
   name = "nginx_data"
